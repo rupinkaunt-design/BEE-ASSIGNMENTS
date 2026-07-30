@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupin Kaunt — Student Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #faf9f5;
+    --paper-raised: #ffffff;
+    --ink: #22314f;
+    --ink-soft: #5b6472;
+    --line: #d8d3c4;
+    --marigold: #ffc857;
+    --coral: #e2604f;
+    --sage: #7c9885;
+    --radius: 3px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  .binder{
+    max-width: 1040px;
+    margin: 40px auto 80px;
+    padding: 0 20px;
+  }
+
+  /* ---------- Spine header ---------- */
+  .spine{
+    position: relative;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 10px 10px 0 0;
+    padding: 26px 34px 22px;
+    overflow: hidden;
+  }
+  .spine::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width: 46px;
+    background-image: radial-gradient(circle at 12px 0, transparent 8px, var(--paper) 8.5px);
+    background-size: 24px 46px;
+    background-repeat: repeat-y;
+    background-position: -12px 20px;
+    opacity: 0.08;
+  }
+  .spine-rings{
+    position:absolute;
+    left: 14px; top:0; bottom:0;
+    width: 20px;
+    display:flex; flex-direction:column; justify-content:space-evenly;
+  }
+  .ring{
+    width:12px; height:12px; border-radius:50%;
+    background: var(--paper);
+    box-shadow: inset 0 2px 2px rgba(0,0,0,.35);
+  }
+  .spine h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    margin: 0 0 4px 34px;
+    letter-spacing: -0.01em;
+  }
+  .spine p.role{
+    margin: 0 0 0 34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--marigold);
+    letter-spacing: 0.04em;
+  }
+  .spine .tagline{
+    margin: 14px 0 0 34px;
+    max-width: 520px;
+    font-size: 0.95rem;
+    color: #cfd6e4;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* ---------- Tab bar (sticky folder tabs) — pure CSS, no JS ---------- */
+  /* Hidden radio inputs drive which tab/panel is shown */
+  .tab-input{
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  nav.tabs{
+    display:flex;
+    gap: 6px;
+    padding: 0 8px;
+    position: relative;
+    top: -1px;
+  }
+  nav.tabs label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px 12px;
+    background: #ece7d9;
+    color: var(--ink-soft);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+    transition: transform .15s ease, background .15s ease, color .15s ease;
+    display: inline-block;
+  }
+  nav.tabs label:nth-child(1){ background:#f3dca0; }
+  nav.tabs label:nth-child(2){ background:#e9c9b6; }
+  nav.tabs label:nth-child(3){ background:#cdd9c8; }
+  nav.tabs label:nth-child(4){ background:#c8d3e0; }
+  nav.tabs label:nth-child(5){ background:#ddd0e0; }
+
+  nav.tabs label:hover{ transform: translateY(-5px); }
+
+  /* Focus ring on the label when its radio input has keyboard focus */
+  #tab-home:focus-visible ~ nav label[for="tab-home"],
+  #tab-about:focus-visible ~ nav label[for="tab-about"],
+  #tab-projects:focus-visible ~ nav label[for="tab-projects"],
+  #tab-skills:focus-visible ~ nav label[for="tab-skills"],
+  #tab-contact:focus-visible ~ nav label[for="tab-contact"]{
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* Active tab styling, based on which radio is checked */
+  #tab-home:checked ~ nav label[for="tab-home"],
+  #tab-about:checked ~ nav label[for="tab-about"],
+  #tab-projects:checked ~ nav label[for="tab-projects"],
+  #tab-skills:checked ~ nav label[for="tab-skills"],
+  #tab-contact:checked ~ nav label[for="tab-contact"]{
+    background: var(--paper-raised);
+    color: var(--ink);
+    font-weight: 600;
+    transform: translateY(0px);
+    box-shadow: 0 -2px 0 var(--paper-raised) inset, 0 4px 8px rgba(0,0,0,0.10);
+  }
+
+  /* ---------- Page / sheet ---------- */
+  .sheet{
+    background: var(--paper-raised);
+    border-radius: 0 8px 8px 8px;
+    box-shadow: 0 10px 30px rgba(34,49,79,0.10), 0 1px 0 rgba(0,0,0,0.03);
+    padding: 44px 46px 50px;
+    min-height: 480px;
+  }
+
+  .panel{ display:none; animation: fadeIn .35s ease; }
+  #tab-home:checked ~ main #home,
+  #tab-about:checked ~ main #about,
+  #tab-projects:checked ~ main #projects,
+  #tab-skills:checked ~ main #skills,
+  #tab-contact:checked ~ main #contact{ display:block; }
+  @keyframes fadeIn{ from{ opacity:0; transform: translateY(4px);} to{opacity:1; transform:none;} }
+
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 1.7rem;
+    margin: 0 0 6px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2.section-title .stamp{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    background: var(--marigold);
+    color: var(--ink);
+    padding: 2px 8px;
+    border-radius: 999px;
+    transform: rotate(-3deg);
+  }
+  .rule{
+    border:none; border-top: 1px dashed var(--line);
+    margin: 18px 0 26px;
+  }
+
+  /* ----- Home ----- */
+  .home-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 34px;
+    align-items:start;
+  }
+  .home-grid p{ line-height:1.7; color: var(--ink); font-size:1rem;}
+  .quickfacts{
+    background: repeating-linear-gradient(var(--paper-raised), var(--paper-raised) 27px, var(--line) 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+  }
+  .quickfacts dt{ color: var(--ink-soft); }
+  .quickfacts dd{ margin: 0 0 6px; font-weight:500; }
+
+  /* ----- About ----- */
+  .timeline{ list-style:none; margin:0; padding:0; }
+  .timeline li{
+    position:relative;
+    padding: 4px 0 22px 26px;
+    border-left: 2px solid var(--line);
+    margin-left: 6px;
+  }
+  .timeline li:last-child{ border-color: transparent; }
+  .timeline li::before{
+    content:"";
+    position:absolute; left:-7px; top:6px;
+    width:12px; height:12px; border-radius:50%;
+    background: var(--sage);
+    border: 2px solid var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--sage);
+  }
+  .timeline .when{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .timeline .what{ font-weight:600; margin: 2px 0 2px;}
+  .interests{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 20px;}
+  .interests span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    background: #f1efe6;
+    border:1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  /* ----- Projects ----- */
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+  }
+  .card{
+    background: #fffdf7;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:-8px; left:20px;
+    width: 34px; height:16px;
+    background: rgba(255,200,87,0.6);
+    transform: rotate(-4deg);
+  }
+  .card h3{ font-family:'Fraunces', serif; margin: 6px 0 6px; font-size:1.1rem;}
+  .card p{ font-size:0.9rem; color: var(--ink-soft); line-height:1.55; margin:0 0 12px;}
+  .card .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .card .tags span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color: var(--ink);
+    background: #eef1ea;
+    padding:3px 7px;
+    border-radius:4px;
+  }
+  .card a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color: var(--coral);
+    text-decoration:none;
+    border-bottom: 1px solid var(--coral);
+  }
+  .card a:hover{ color: var(--ink); border-color: var(--ink); }
+
+  /* ----- Skills ----- */
+  .skill-groups{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:26px; }
+  .skill-groups h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color: var(--ink-soft);
+    margin:0 0 10px;
+  }
+  .bar-row{ margin-bottom: 12px; }
+  .bar-row .label{ display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;}
+  .bar-track{ height:8px; background:#eee9da; border-radius:5px; overflow:hidden; }
+  .bar-fill{ height:100%; background: linear-gradient(90deg, var(--sage), var(--marigold)); border-radius:5px; }
+
+  /* ----- Contact ----- */
+  .contact-wrap{ display:grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .contact-list{ list-style:none; margin:0; padding:0; }
+  .contact-list li{ margin-bottom:14px; font-size:0.95rem; }
+  .contact-list .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color: var(--ink-soft);
+    display:block;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .contact-list a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px;}
+  form.postcard{
+    background: #fffdf7;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  form.postcard label{ display:block; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+  form.postcard input, form.postcard textarea{
+    width:100%;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:0.9rem;
+    padding:9px 10px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    margin-bottom:14px;
+    background: var(--paper-raised);
+    color: var(--ink);
+  }
+  form.postcard textarea{ resize:vertical; min-height:80px; }
+  form.postcard button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    background: var(--ink);
+    color: var(--paper);
+    border:none;
+    padding:10px 18px;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  form.postcard button:hover{ background: var(--coral); }
+  .note{ font-size:0.78rem; color: var(--ink-soft); margin-top:8px; }
+
+  footer{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    color: var(--ink-soft);
+    margin-top: 22px;
+  }
+
+  @media (max-width: 720px){
+    .home-grid, .contact-wrap{ grid-template-columns: 1fr; }
+    nav.tabs{ flex-wrap: wrap; }
+    .spine h1, .spine p.role, .spine .tagline{ margin-left: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="binder">
+
+  <header class="spine">
+    <div class="spine-rings">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <span class="ring"></span><span class="ring"></span>
+    </div>
+    <h1>Rupin Kaunt</h1>
+    <p class="role">BE Computer Science (AI &amp; ML) — Class of 2028</p>
+    <p class="tagline">A running notebook of things I've built, broken, and learned along the way.</p>
+  </header>
+
+  <input type="radio" name="tabs" id="tab-home" class="tab-input" checked>
+  <input type="radio" name="tabs" id="tab-about" class="tab-input">
+  <input type="radio" name="tabs" id="tab-projects" class="tab-input">
+  <input type="radio" name="tabs" id="tab-skills" class="tab-input">
+  <input type="radio" name="tabs" id="tab-contact" class="tab-input">
+
+  <nav class="tabs" aria-label="Portfolio sections">
+    <label for="tab-home">Home</label>
+    <label for="tab-about">About</label>
+    <label for="tab-projects">Projects</label>
+    <label for="tab-skills">Skills</label>
+    <label for="tab-contact">Contact</label>
+  </nav>
+
+  <main class="sheet">
+
+    <!-- HOME -->
+    <section class="panel" id="home" role="tabpanel">
+      <h2 class="section-title">Welcome <span class="stamp">pg. 1</span></h2>
+      <hr class="rule">
+      <div class="home-grid">
+        <div>
+          <p>Hi, I'm Rupin — a Computer Science (AI &amp; ML) student who likes turning small, specific
+          problems into working software. Most of what's in here started as a "wait, could I build
+          that?" moment: a scheduling headache, a dataset I couldn't stop poking at, a UI that annoyed
+          me enough to redo it.</p>
+          <p>I care most about code that's readable six months later, and about shipping the
+          unglamorous parts (error states, empty states, edge cases) with the same attention as the
+          demo-day feature. This portfolio is organized like a lab notebook — flip through the tabs
+          above for the full story.</p>
+        </div>
+        <dl class="quickfacts">
+          <dt>Based in</dt><dd>Faridabad, Haryana</dd>
+          <dt>Studying</dt><dd>BE Computer Science (AI &amp; ML)</dd>
+          <dt>Graduating</dt><dd>2028</dd>
+          <dt>Currently</dt><dd>Student</dd>
+          <dt>Open to</dt><dd>Internships &amp; collaborations</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel" id="about" role="tabpanel">
+      <h2 class="section-title">About Me <span class="stamp">pg. 2</span></h2>
+      <hr class="rule">
+      <ul class="timeline">
+        <li>
+          <span class="when">2024 — 2028</span>
+          <div class="what">BE Computer Science (AI &amp; ML)</div>
+          <div>Coursework spanning algorithms, data structures, machine learning, and deep
+          learning, alongside hands-on lab work in Faridabad, Haryana.</div>
+        </li>
+        <li>
+          <span class="when">2023</span>
+          <div class="what">First deep dive into Python &amp; ML</div>
+          <div>Started experimenting with Python and basic machine learning models — the starting
+          point for most of the projects below.</div>
+        </li>
+      </ul>
+      <div class="interests">
+        <span>#distributed-systems</span>
+        <span>#accessible-ui</span>
+        <span>#trail-running</span>
+        <span>#community-radio</span>
+        <span>#board-games</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="panel" id="projects" role="tabpanel">
+      <h2 class="section-title">Projects <span class="stamp">pg. 3</span></h2>
+      <hr class="rule">
+      <div class="cards">
+        <div class="card">
+          <h3>RouteWise</h3>
+          <p>A delivery-route optimizer that combines a greedy nearest-neighbor heuristic with
+          2-opt refinement, cutting average route length by 18% in testing.</p>
+          <div class="tags"><span>Python</span><span>Flask</span><span>PostgreSQL</span></div>
+          <a href="#">View write-up →</a>
+        </div>
+        <div class="card">
+          <h3>StudyStack</h3>
+          <p>A spaced-repetition flashcard app with a scheduling algorithm tuned from a small
+          user study of 40 classmates over one semester.</p>
+          <div class="tags"><span>React</span><span>Node.js</span><span>SQLite</span></div>
+          <a href="#">View repo →</a>
+        </div>
+        <div class="card">
+          <h3>Campus Bus Predictor</h3>
+          <p>A live arrival-time predictor built on two years of scraped GPS logs, using a simple
+          gradient-boosted regressor that beats the official ETA on the busiest routes.</p>
+          <div class="tags"><span>Python</span><span>scikit-learn</span><span>Pandas</span></div>
+          <a href="#">View repo →</a>
+        </div>
+        <div class="card">
+          <h3>Office Hours Queue</h3>
+          <p>A lightweight queueing tool built for my own TA sessions after the spreadsheet
+          version fell over during finals week. Now used by two other courses.</p>
+          <div class="tags"><span>TypeScript</span><span>Firebase</span></div>
+          <a href="#">View repo →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="panel" id="skills" role="tabpanel">
+      <h2 class="section-title">Skills <span class="stamp">pg. 4</span></h2>
+      <hr class="rule">
+      <div class="skill-groups">
+        <div>
+          <h4>Languages</h4>
+          <div class="bar-row"><div class="label"><span>Python</span><span>Strong</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+          <div class="bar-row"><div class="label"><span>JavaScript / TypeScript</span><span>Strong</span></div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
+          <div class="bar-row"><div class="label"><span>Java</span><span>Solid</span></div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="bar-row"><div class="label"><span>SQL</span><span>Solid</span></div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div>
+        </div>
+        <div>
+          <h4>Tools &amp; Frameworks</h4>
+          <div class="bar-row"><div class="label"><span>React</span><span>Strong</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div class="bar-row"><div class="label"><span>Git / GitHub</span><span>Strong</span></div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></div>
+          <div class="bar-row"><div class="label"><span>Docker</span><span>Growing</span></div><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div></div>
+          <div class="bar-row"><div class="label"><span>scikit-learn</span><span>Solid</span></div><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div></div>
+        </div>
+        <div>
+          <h4>Coursework</h4>
+          <div class="interests" style="margin-top:0">
+            <span>Algorithms</span>
+            <span>Operating Systems</span>
+            <span>Databases</span>
+            <span>Machine Learning</span>
+            <span>Statistics</span>
+            <span>Linear Algebra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" id="contact" role="tabpanel">
+      <h2 class="section-title">Get in Touch <span class="stamp">pg. 5</span></h2>
+      <hr class="rule">
+      <div class="contact-wrap">
+        <ul class="contact-list">
+          <li><span class="k">Email</span><a href="mailto:rupinkaunt@gmail.com">rupinkaunt@gmail.com</a></li>
+          <li><span class="k">GitHub</span><a href="#">github.com/rupinkaunt-design</a></li>
+          <li><span class="k">LinkedIn</span><a href="#">linkedin.com/in/rupinkaunt</a></li>
+          <li><span class="k">Resume</span><a href="#">Download PDF</a></li>
+        </ul>
+        <form class="postcard" action="mailto:rupinkaunt@gmail.com" method="post" enctype="text/plain">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Say hello, ask a question, or float a project idea." required></textarea>
+          <button type="submit">Send message</button>
+          <p class="note">Opens your email app with this filled in, addressed to rupinkaunt@gmail.com.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Built with HTML &amp; CSS — last updated July 2026</footer>
+</div>
+
+</body>
+</html>
