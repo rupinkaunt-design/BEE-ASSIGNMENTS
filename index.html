@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Feedback Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+        
+        .container {
+            width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            height: 80px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .error {
+            color: red;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+        
+        #storedData {
+            border: 1px solid gray;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        #sessionUser {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Feedback Form</h1>
+
+        <label>Name</label>
+        <input type="text" id="name" onkeyup="clearError()">
+        <div id="nameError" class="error"></div>
+
+        <label>Email</label>
+        <input type="text" id="email" onkeyup="clearError()">
+        <div id="emailError" class="error"></div>
+
+        <label>Course</label>
+        <select id="course" onchange="clearError()">
+    <option value="">Select Course</option>
+    <option>CSE</option>
+    <option>AIML</option>
+    <option>ECE</option>
+    <option>MBA</option>
+</select>
+        <div id="courseError" class="error"></div>
+
+        <label>Feedback</label>
+        <textarea id="feedback" onkeyup="clearError()"></textarea>
+        <div id="feedbackError" class="error"></div>
+
+        <button onclick="saveData()">Submit Feedback</button>
+
+        <button onclick="deleteData()">Delete Stored Data</button>
+
+        <div id="sessionUser"></div>
+
+        <h1>Stored Feedback</h1>
+
+        <div id="storedData">
+            No feedback stored.
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
